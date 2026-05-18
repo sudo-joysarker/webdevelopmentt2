@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Georgia, serif;
+}
+
+body{
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:800px;
+    background:#aabe60;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:40px;
+    font-weight:bold;
+}
+
+.form-group{
+    display:flex;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.form-group label{
+    width:220px;
+    font-size:20px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea{
+    border:1px solid #855858;
+    padding:8px;
+    font-size:16px;
+    background:#fff;
+}
+
+.full-input{
+    width:420px;
+}
+
+.small-input{
+    width:80px;
+}
+
+.name-input{
+    width:200px;
+}
+
+.mobile-code{
+    width:60px;
+    margin-right:10px;
+}
+
+textarea{
+    width:420px;
+    height:120px;
+    resize:none;
+}
+
+.radio-group,
+.checkbox-group{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:20px;
+}
+
+.btn{
+    display:block;
+    margin:30px auto 0;
+    padding:8px 20px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.hint{
+    margin-left:10px;
+    font-size:18px;
+    font-style:italic;
+    
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Registration Form</h1>
+
+    <form id="registerForm">
+
+        <!-- Roll -->
+        <div class="form-group">
+            <label>Roll no. :</label>
+            <input type="text" class="full-input" required>
+        </div>
+
+        <!-- Student Name -->
+        <div class="form-group">
+            <label>Student name :</label>
+
+            <input type="text" placeholder="First Name" class="name-input" required>
+
+            <span style="margin:0 10px;">-</span>
+
+            <input type="text" placeholder="Last Name" class="name-input" required>
+        </div>
+
+        <!-- Father -->
+        <div class="form-group">
+            <label>Father's name :</label>
+            <input type="text" class="full-input" required>
+        </div>
+
+        <!-- DOB -->
+        <div class="form-group">
+            <label>Date of birth :</label>
+
+            <input type="text" placeholder="Day" class="small-input" required>
+
+            <span style="margin:0 5px;">-</span>
+
+            <input type="text" placeholder="Month" class="small-input" required>
+
+            <span style="margin:0 5px;">-</span>
+
+            <input type="text" placeholder="Year" class="small-input" required>
+
+            <span class="hint">(DD-MM-YYYY)</span>
+        </div>
+
+        <!-- Mobile -->
+        <div class="form-group">
+            <label>Mobile no. :</label>
+
+            <input type="text" value="+880" class="mobile-code">
+
+            <span style="margin-right:10px;">-</span>
+
+            <input type="text" class="full-input" required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label>Email id :</label>
+            <input type="email" class="full-input" required>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label>Password :</label>
+            <input type="password" class="full-input" required>
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+            <label>Gender :</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="gender" required> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+            </div>
+        </div>
+
+        <!-- Department -->
+        
+<div class="form-group">
+
+    <label class="dept-label">Department :</label>
+
+    <div class="department-options">
+
+        <label>
+            <input type="radio" name="department" required>
+            CSE
+        </label>
+
+        <label>
+            <input type="radio" name="department">
+            IT
+        </label>
+
+        <label>
+            <input type="radio" name="department">
+            ECE
+        </label>
+
+        <label>
+            <input type="radio" name="department">
+            Civil
+        </label>
+
+        <label>
+            <input type="radio" name="department">
+            Mech
+        </label>
+
+    </div>
+
+</div>
+
+        <!-- Course -->
+        <div class="form-group">
+            <label>Course :</label>
+
+            <select class="full-input" required>
+                <option value="">------ Select Current Course's ------</option>
+                <option>BSc in CSE</option>
+                <option>BSc in IT</option>
+                <option>BSc in ECE</option>
+                <option>Civil Engineering</option>
+                <option>Mechanical Engineering</option>
+            </select>
+        </div>
+
+        <!-- Photo -->
+        <div class="form-group">
+            <label>Student photo :</label>
+            <input type="file" required>
+        </div>
+
+        <!-- City -->
+        <div class="form-group">
+            <label>City :</label>
+            <input type="text" class="full-input" required>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label>Address :</label>
+            <textarea required></textarea>
+        </div>
+
+        <!-- Button -->
+        <button type="submit" class="btn">Register</button>
+
+    </form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("Registration Successful!");
+
+    // সব field clear হবে
+    form.reset();
+
+});
+
+</script>
+
+</body>
+</html>
